@@ -71,7 +71,9 @@ minutes later, in the middle of something else: *what did that say?*
   in the widget's `shell.json` entry). The
   toasts are drawn by the shell's notification service, so this only works
   with my clone of it, `predmaxim.notifications`, which a hook in my dotfiles
-  builds and which reads the choice through `Model.popupPosition`.
+  builds and which reads the choice through `Model.popupPosition`. Since
+  Omarchy 4.6 the cards vary in width: the clone lines the column and each
+  card up on the chosen side, or in the middle, with `Model.alignedX`.
 - **The sender's icon** when a notification brings none: the icon of the app's
   `.desktop`, found by name, id or window class (`Model.desktopIcon`), in the
   list and, through the same clone, on the toast; a site's, its web app's (the

@@ -2,7 +2,7 @@
 const fs = require("fs")
 const assert = require("assert")
 const load = f => fs.readFileSync(__dirname + "/" + f, "utf8").replace(".pragma library", "")
-const M = new Function(load("Model.js") + "; return { sourceOf, isImportant, sources, webApp, siteClick, messageBody, siteRow, activation, popupPosition, popupPlacement, desktopIcon, keptToClose, liveId, absorbed, DEFAULT_IMPORTANT }")()
+const M = new Function(load("Model.js") + "; return { sourceOf, isImportant, sources, webApp, siteClick, messageBody, siteRow, activation, popupPosition, popupPlacement, alignedX, desktopIcon, keptToClose, liveId, absorbed, DEFAULT_IMPORTANT }")()
 
 const web = (host, text) => ({ app: "Chromium", summary: "Эхо", body: `<a href="https://${host}/">${host}</a>\n\n${text}` })
 
@@ -93,6 +93,14 @@ assert.deepStrictEqual(M.popupPlacement("top-center", "top", 40, 10),
   { vertical: "top", horizontal: "center", margins: { top: 40, bottom: 10, left: 10, right: 10 } })
 assert.deepStrictEqual(M.popupPlacement("bottom-left", "left", 40, 10),
   { vertical: "bottom", horizontal: "left", margins: { top: 10, bottom: 10, left: 40, right: 10 } })
+// Where a box of this width sits across a wider one: at the edge gap from its
+// side, or in the middle (toast column in its window, a card in the column)
+assert.strictEqual(M.alignedX("right", 600, 380, 10), 210)
+assert.strictEqual(M.alignedX("left", 600, 380, 10), 10)
+assert.strictEqual(M.alignedX("center", 600, 380, 10), 110)
+assert.strictEqual(M.alignedX("center", 600, 381), 110)
+assert.strictEqual(M.alignedX("right", 560, 380), 180)
+assert.strictEqual(M.alignedX("left", 560, 380), 0)
 
 // Notifications kept with their senders past the toast (id -> when last shown): at most 100, the least recently shown close first
 const kept = (n, shown) => Object.fromEntries(Array.from({ length: n }, (_, i) => [String(i + 1), shown(i + 1)]))

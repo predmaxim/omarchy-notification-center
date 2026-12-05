@@ -183,6 +183,15 @@ function popupPlacement(position, barPosition, barClearance, gapsOut) {
   return { vertical: parts[0], horizontal: parts[1], margins: margins }
 }
 
+// Where a box `inner` wide sits across one `outer` wide, for the popupPlacement
+// horizontal: `gap` in from the side it sticks to, or in the middle. The clone
+// places the toast column in its window and each card (their widths vary since
+// Omarchy 4.6) in the column with it.
+function alignedX(horizontal, outer, inner, gap) {
+  if (horizontal === "center") return Math.round((outer - inner) / 2)
+  return horizontal === "left" ? (gap || 0) : outer - inner - (gap || 0)
+}
+
 // The icon of the app that sent a notification without one: its .desktop,
 // found by name, id or window class the way `notification-center open-app`
 // finds it. entries are Quickshell DesktopEntry objects. "" when none. A
